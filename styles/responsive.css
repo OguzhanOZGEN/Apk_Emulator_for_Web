@@ -1,0 +1,130 @@
+/* Mobile Styles */
+@media (max-width: 768px) {
+    .container {
+        padding: 0 15px;
+    }
+
+    .header {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+
+    .nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    .upload-area {
+        padding: 40px 20px;
+    }
+
+    .upload-area h2 {
+        font-size: 22px;
+    }
+
+    .upload-area p {
+        font-size: 14px;
+    }
+
+    .upload-btn {
+        padding: 12px 24px;
+        font-size: 14px;
+    }
+
+    .app-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+
+    .app-actions {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .device-screen {
+        width: 250px;
+        height: 400px;
+    }
+
+    .device-frame {
+        padding: 15px;
+    }
+
+    .library-section {
+        padding: 30px 20px;
+    }
+
+    .app-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 15px;
+    }
+
+    .modal-content {
+        margin: 20px;
+        max-width: none;
+    }
+
+    .modal-header,
+    .modal-body {
+        padding: 20px;
+    }
+}
+
+/* Tablet Styles */
+@media (max-width: 1024px) and (min-width: 769px) {
+    .device-screen {
+        width: 280px;
+        height: 460px;
+    }
+
+    .app-grid {
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    }
+}
+
+/* Large Screen Styles */
+@media (min-width: 1400px) {
+    .container {
+        max-width: 1400px;
+    }
+
+    .device-screen {
+        width: 350px;
+        height: 600px;
+    }
+
+    .upload-area {
+        padding: 80px 60px;
+    }
+
+    .upload-area h2 {
+        font-size: 32px;
+    }
+
+    .upload-area p {
+        font-size: 18px;
+    }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg-primary: #1a1a1a;
+        --bg-secondary: #2d2d2d;
+        --text-primary: #ffffff;
+        --text-secondary: #cccccc;
+    }
+}
+
+/* High DPI Support */
+@media (-webkit-min-device-pixel-ratio: 2),
+       (min-resolution: 192dpi) {
+    .app-icon,
+    .device-screen {
+        image-rendering: -webkit-optimize-contrast;
+        image-rendering: crisp-edges;
+    }
+}

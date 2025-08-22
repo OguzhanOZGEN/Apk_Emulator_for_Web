@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APK Web Runner - Tarayıcıda Android Uygulamaları Çalıştır</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/responsive.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fab fa-android"></i>
+                <span>APK Web Runner</span>
+            </div>
+            <nav class="nav">
+                <a href="#home" class="nav-link active">Ana Sayfa</a>
+                <a href="#library" class="nav-link">Kütüphane</a>
+                <a href="#about" class="nav-link">Hakkında</a>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Upload Section -->
+            <section id="upload-section" class="upload-section">
+                <div class="upload-area" id="upload-area">
+                    <div class="upload-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <h2>APK Dosyanızı Yükleyin</h2>
+                    <p>Dosyayı buraya sürükleyip bırakın veya tıklayarak seçin</p>
+                    <input type="file" id="file-input" accept=".apk" hidden>
+                    <button class="upload-btn" onclick="document.getElementById('file-input').click()">
+                        <i class="fas fa-plus"></i> Dosya Seç
+                    </button>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="progress-container" id="progress-container" style="display: none;">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                    <div class="progress-text" id="progress-text">Yükleniyor...</div>
+                </div>
+            </section>
+
+            <!-- APK Info Section -->
+            <section id="apk-info" class="apk-info" style="display: none;">
+                <div class="info-card">
+                    <div class="app-header">
+                        <img id="app-icon" class="app-icon" src="" alt="App Icon">
+                        <div class="app-details">
+                            <h3 id="app-name">Uygulama Adı</h3>
+                            <p id="app-package">com.example.app</p>
+                            <span id="app-version" class="version-badge">v1.0</span>
+                        </div>
+                    </div>
+                    <div class="app-actions">
+                        <button class="run-btn" id="run-btn">
+                            <i class="fas fa-play"></i> Uygulamayı Çalıştır
+                        </button>
+                        <button class="info-btn" id="info-btn">
+                            <i class="fas fa-info-circle"></i> Detaylar
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Emulator Section -->
+            <section id="emulator-section" class="emulator-section" style="display: none;">
+                <div class="emulator-container">
+                    <div class="device-frame">
+                        <div class="device-header">
+                            <div class="device-controls">
+                                <button class="control-btn" id="back-btn" title="Geri">
+                                    <i class="fas fa-arrow-left"></i>
+                                </button>
+                                <button class="control-btn" id="home-btn" title="Ana Sayfa">
+                                    <i class="fas fa-home"></i>
+                                </button>
+                                <button class="control-btn" id="menu-btn" title="Menü">
+                                    <i class="fas fa-th-large"></i>
+                                </button>
+                            </div>
+                            <div class="device-info">
+                                <span id="device-name">Android Emülatör</span>
+                                <button class="settings-btn" id="settings-btn">
+                                    <i class="fas fa-cog"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="device-screen" id="device-screen">
+                            <div class="screen-content">
+                                <div class="loading-spinner">
+                                    <i class="fas fa-spinner fa-spin"></i>
+                                    <p>Uygulama başlatılıyor...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- App Library -->
+            <section id="library-section" class="library-section">
+                <h2><i class="fas fa-folder"></i> Yüklü Uygulamalar</h2>
+                <div class="app-grid" id="app-grid">
+                    <div class="empty-library">
+                        <i class="fas fa-mobile-alt"></i>
+                        <p>Henüz yüklü uygulama yok</p>
+                        <small>APK dosyası yükleyerek başlayın</small>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Toast Notifications -->
+        <div class="toast-container" id="toast-container"></div>
+
+        <!-- Modal for Settings -->
+        <div class="modal" id="settings-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Emülatör Ayarları</h3>
+                    <button class="close-btn" onclick="closeModal('settings-modal')">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="setting-item">
+                        <label>Ekran Boyutu:</label>
+                        <select id="screen-size">
+                            <option value="small">Küçük (320x480)</option>
+                            <option value="medium" selected>Orta (375x667)</option>
+                            <option value="large">Büyük (414x896)</option>
+                        </select>
+                    </div>
+                    <div class="setting-item">
+                        <label>Performans:</label>
+                        <select id="performance">
+                            <option value="low">Düşük</option>
+                            <option value="medium" selected>Orta</option>
+                            <option value="high">Yüksek</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts/apk-parser.js"></script>
+    <script src="scripts/emulator.js"></script>
+    <script src="scripts/file-manager.js"></script>
+    <script src="scripts/main.js"></script>
+</body>
+</html>
